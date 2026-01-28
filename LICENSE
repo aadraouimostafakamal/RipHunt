@@ -1,0 +1,52 @@
+MIT License
+
+Copyright (c) 2026 RipHunt Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Third-Party Services Disclaimer
+
+This software interacts with third-party APIs including but not limited to:
+- VirusTotal
+- AbuseIPDB
+- Shodan
+- AlienVault OTX
+- IPQualityScore
+- ThreatFox
+- URLhaus
+- URLScan.io
+
+Users are responsible for complying with the Terms of Service of each 
+third-party provider. The authors and contributors of RipHunt are not 
+responsible for any violations of third-party terms or misuse of their APIs.
+
+## Privacy Notice
+
+RipHunt does not collect, store, or transmit any user data except for the
+queries sent directly to configured third-party threat intelligence APIs.
+All API keys and settings are stored locally in the user's browser.
+
+## No Warranty
+
+This tool is provided for cybersecurity research and threat analysis purposes.
+It should be used responsibly and ethically. The authors are not responsible
+for any damages or legal consequences resulting from the use or misuse of 
+this software.

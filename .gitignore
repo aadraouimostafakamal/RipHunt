@@ -1,0 +1,67 @@
+# RipHunt .gitignore
+
+# API Keys and Secrets (NEVER commit these!)
+*.key
+*.secret
+api-keys.txt
+config.json
+
+# Chrome Extension Files
+*.crx
+*.pem
+
+# Node modules (if using build tools)
+node_modules/
+package-lock.json
+
+# Build outputs
+dist/
+build/
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Test files
+test/
+__tests__/
+*.test.js
+
+# Documentation builds
+docs/_build/
+
+# Environment files
+.env
+.env.local
+
+# Archive files
+*.zip
+*.rar
+*.7z
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Personal notes
+notes.txt
+todo.txt
+scratch.md

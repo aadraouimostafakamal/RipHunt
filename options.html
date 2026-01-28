@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RipHunt Settings</title>
+  <link rel="stylesheet" href="styles/options.css">
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Header -->
+    <div class="header">
+      <h1>RipHunt Settings</h1>
+      <p class="subtitle">Configure API keys and preferences</p>
+    </div>
+
+    <!-- Status Message -->
+    <div class="status-message" id="statusMessage" style="display: none;"></div>
+
+    <!-- API Keys Section -->
+    <section class="section">
+      <h2>API Keys</h2>
+      <p class="section-description">
+        Enter your API keys for each threat intelligence service. 
+        Keys are stored locally and never transmitted except to their respective services.
+      </p>
+
+      <div class="api-keys-grid">
+        
+        <!-- VirusTotal -->
+        <div class="api-key-item">
+          <label for="vtKey">
+            <span class="label-text">VirusTotal</span>
+            <a href="https://www.virustotal.com/gui/my-apikey" target="_blank" class="help-link">Get API Key</a>
+          </label>
+          <input type="password" id="vtKey" placeholder="Enter VirusTotal API key">
+          <button class="toggle-visibility" data-input="vtKey">👁</button>
+        </div>
+
+        <!-- AbuseIPDB -->
+        <div class="api-key-item">
+          <label for="abuseKey">
+            <span class="label-text">AbuseIPDB</span>
+            <a href="https://www.abuseipdb.com/api" target="_blank" class="help-link">Get API Key</a>
+          </label>
+          <input type="password" id="abuseKey" placeholder="Enter AbuseIPDB API key">
+          <button class="toggle-visibility" data-input="abuseKey">👁</button>
+        </div>
+
+        <!-- Shodan -->
+        <div class="api-key-item">
+          <label for="shodanKey">
+            <span class="label-text">Shodan</span>
+            <a href="https://account.shodan.io/" target="_blank" class="help-link">Get API Key</a>
+          </label>
+          <input type="password" id="shodanKey" placeholder="Enter Shodan API key">
+          <button class="toggle-visibility" data-input="shodanKey">👁</button>
+        </div>
+
+        <!-- AlienVault OTX -->
+        <div class="api-key-item">
+          <label for="otxKey">
+            <span class="label-text">AlienVault OTX</span>
+            <a href="https://otx.alienvault.com/api" target="_blank" class="help-link">Get API Key</a>
+          </label>
+          <input type="password" id="otxKey" placeholder="Enter OTX API key">
+          <button class="toggle-visibility" data-input="otxKey">👁</button>
+        </div>
+
+        <!-- IPQualityScore -->
+        <div class="api-key-item">
+          <label for="ipqsKey">
+            <span class="label-text">IPQualityScore</span>
+            <a href="https://www.ipqualityscore.com/create-account" target="_blank" class="help-link">Get API Key</a>
+          </label>
+          <input type="password" id="ipqsKey" placeholder="Enter IPQS API key">
+          <button class="toggle-visibility" data-input="ipqsKey">👁</button>
+        </div>
+
+        <!-- URLScan.io -->
+        <div class="api-key-item">
+          <label for="urlscanKey">
+            <span class="label-text">URLScan.io</span>
+            <a href="https://urlscan.io/user/profile/" target="_blank" class="help-link">Get API Key</a>
+          </label>
+          <input type="password" id="urlscanKey" placeholder="Enter URLScan API key">
+          <button class="toggle-visibility" data-input="urlscanKey">👁</button>
+        </div>
+
+        <!-- ThreatFox -->
+        <div class="api-key-item">
+          <label for="threatfoxKey">
+            <span class="label-text">ThreatFox (Abuse.ch)</span>
+            <a href="https://auth.abuse.ch/" target="_blank" class="help-link">Get Auth-Key</a>
+          </label>
+          <input type="password" id="threatfoxKey" placeholder="Enter ThreatFox Auth-Key">
+          <button class="toggle-visibility" data-input="threatfoxKey">👁</button>
+        </div>
+
+      </div>
+
+      <!-- Public APIs (No Key Required) -->
+      <div class="section-note">
+        <h3>📌 Public APIs (No Key Required)</h3>
+        <p>The following services are automatically enabled and require no configuration:</p>
+        <ul>
+          <li><strong>URLhaus</strong> - Abuse.ch malicious URL database</li>
+          <li><strong>WHOIS/RDAP</strong> - Domain registration data</li>
+        </ul>
+      </div>
+
+      <div class="section-actions">
+        <button id="saveKeysBtn" class="primary-btn">Save API Keys</button>
+        <button id="testKeysBtn" class="secondary-btn">Test All Keys</button>
+      </div>
+    </section>
+
+    <!-- Webhook Configuration -->
+    <section class="section">
+      <h2>Custom Webhook</h2>
+      <p class="section-description">
+        Configure a custom endpoint to push enrichment results to your SIEM/SOAR platform.
+      </p>
+
+      <div class="form-group">
+        <label for="webhookEndpoint">Webhook URL</label>
+        <input type="url" id="webhookEndpoint" placeholder="https://your-endpoint.com/api/webhook">
+      </div>
+
+      <div class="form-group">
+        <label for="webhookMethod">HTTP Method</label>
+        <select id="webhookMethod">
+          <option value="POST">POST</option>
+          <option value="PUT">PUT</option>
+        </select>
+      </div>
+
+      <div class="section-actions">
+        <button id="saveWebhookBtn" class="primary-btn">Save Webhook</button>
+        <button id="testWebhookBtn" class="secondary-btn">Test Webhook</button>
+      </div>
+    </section>
+
+    <!-- Privacy & Cache Settings -->
+    <section class="section">
+      <h2>Privacy & Performance</h2>
+
+      <div class="form-group">
+        <label>
+          <input type="checkbox" id="enableCache">
+          <span>Enable result caching (5 minutes)</span>
+        </label>
+        <p class="help-text">Cache results temporarily to reduce API calls for repeated queries</p>
+      </div>
+
+      <div class="form-group">
+        <label>
+          <input type="checkbox" id="enableHistory">
+          <span>Save query history</span>
+        </label>
+        <p class="help-text">Keep a local history of your recent queries (stored locally only)</p>
+      </div>
+
+      <div class="section-actions">
+        <button id="clearCacheBtn" class="secondary-btn">Clear Cache</button>
+        <button id="clearAllDataBtn" class="danger-btn">Clear All Data</button>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section">
+      <h2>About</h2>
+      <div class="about-content">
+        <p><strong>RipHunt</strong> v1.0.0</p>
+        <p>A privacy-focused threat intelligence enrichment tool for cybersecurity professionals.</p>
+        <p class="features-list">
+          <strong>Features:</strong><br>
+          • Context menu integration for quick lookups<br>
+          • Multiple threat intelligence sources<br>
+          • Export options (JSON, TXT, XML)<br>
+          • No telemetry or data collection<br>
+          • API keys stored locally
+        </p>
+        <p class="disclaimer">
+          <strong>Disclaimer:</strong> This tool queries third-party APIs. 
+          You are responsible for complying with each service's terms of use and rate limits.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="scripts/options.js"></script>
+</body>
+</html>

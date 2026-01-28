@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "RipHunt - Threat Intelligence Enrichment",
+  "version": "1.0.0",
+  "description": "Right-click context menu for instant threat intelligence on IPs and domains from multiple sources",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://www.virustotal.com/*",
+    "https://api.abuseipdb.com/*",
+    "https://api.shodan.io/*",
+    "https://otx.alienvault.com/*",
+    "https://www.ipqualityscore.com/*",
+    "https://threatfox-api.abuse.ch/*",
+    "https://urlhaus-api.abuse.ch/*",
+    "https://urlscan.io/*",
+    "https://rdap.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/rip.png",
+      "32": "icons/rip.png",
+      "48": "icons/rip.png",
+      "128": "icons/rip.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/rip.png",
+    "32": "icons/rip.png",
+    "48": "icons/rip.png",
+    "128": "icons/rip.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["popup.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

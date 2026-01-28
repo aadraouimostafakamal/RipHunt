@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RipHunt v2.0 - Threat Intelligence</title>
+  <link rel="stylesheet" href="styles/popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <h1>RIPHUNT</h1>
+    <div class="header-actions">
+      <button id="historyBtn" class="icon-btn" title="History">📋</button>
+      <button id="settingsBtn" class="icon-btn" title="Settings">⚙</button>
+      <button id="closeBtn" class="icon-btn" title="Close">✕</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    
+    <!-- Indicator Info -->
+    <div class="indicator-section" id="indicatorSection" style="display: none;">
+      <div class="indicator-value" id="indicatorValue"></div>
+      <div class="indicator-type" id="indicatorType"></div>
+    </div>
+
+    <!-- Manual Input -->
+    <div class="manual-input" id="manualInput">
+      <input type="text" id="manualIndicator" placeholder="Enter IP or domain...">
+      <button id="manualEnrichBtn">Analyze</button>
+    </div>
+
+    <!-- History View -->
+    <div class="history-view-integrated" id="historyView" style="display: none;">
+      <div class="history-header-integrated">
+        <h2>Scan History</h2>
+        <button class="icon-btn" id="backFromHistory">←</button>
+      </div>
+      <div class="history-list-integrated" id="historyList"></div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading" id="loadingState" style="display: none;">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Analyzing threat intelligence...</div>
+      <div class="loading-subtext" id="loadingSubtext"></div>
+    </div>
+
+    <!-- Error State -->
+    <div class="error-message" id="errorMessage" style="display: none;"></div>
+
+    <!-- Results Container -->
+    <div class="results-container" id="resultsContainer" style="display: none;">
+      
+      <!-- Threat Summary Section -->
+      <div class="threat-summary">
+        <div class="summary-header">
+          <div class="threat-indicator">
+            <span class="threat-dot" id="threatDot"></span>
+            <span class="threat-level-text" id="threatLevel">UNKNOWN</span>
+          </div>
+          <div class="confidence-score">
+            <span class="confidence-label">Confidence</span>
+            <span class="confidence-value" id="confidence">-</span>
+          </div>
+        </div>
+        
+        <div class="recommendation" id="recommendation"></div>
+        
+        <div class="key-findings" id="keyFindings" style="display: none;">
+          <div class="findings-header">Key Findings</div>
+          <div class="findings-list" id="findingsList"></div>
+        </div>
+        
+        <div class="conflicts" id="conflicts" style="display: none;">
+          <div class="conflicts-header">⚠ Conflicts Detected</div>
+          <div class="conflicts-list" id="conflictsList"></div>
+        </div>
+      </div>
+
+      <!-- Metadata -->
+      <div class="metadata-bar" id="metadataBar">
+        <span id="queryDuration"></span>
+        <span id="sourcesInfo"></span>
+      </div>
+
+      <!-- Intelligence Sources (Collapsible) -->
+      <div class="sources-section">
+        <div class="section-title">
+          Intelligence Sources
+          <button class="collapse-all-btn" id="collapseAllBtn">Collapse All</button>
+        </div>
+        
+        <div id="sourcesList">
+          <!-- Sources will be dynamically inserted here -->
+        </div>
+      </div>
+
+      <!-- Geolocation -->
+      <div class="geolocation-section" id="geolocationSection" style="display: none;">
+        <div class="section-title">Geolocation</div>
+        <div class="geolocation-content" id="geolocationContent"></div>
+      </div>
+
+      <!-- Historical Data -->
+      <div class="historical-section" id="historicalSection" style="display: none;">
+        <div class="section-title">Scan History</div>
+        <div class="historical-content" id="historicalContent"></div>
+      </div>
+
+      <!-- Analyst Workspace -->
+      <div class="analyst-workspace" id="analystWorkspace">
+        <div class="workspace-header">
+          <span>▸ Analyst Workspace</span>
+        </div>
+        <div class="workspace-content" id="workspaceContent" style="display: none;">
+          <div class="form-group">
+            <label for="caseRef">Case Reference</label>
+            <input type="text" id="caseRef" placeholder="CASE-2026-001">
+          </div>
+          
+          <div class="form-group">
+            <label for="analystNotes">Notes</label>
+            <textarea id="analystNotes" rows="4" placeholder="Investigation notes..."></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="analysisTags">Tags</label>
+            <input type="text" id="analysisTags" placeholder="phishing, malware (comma-separated)">
+          </div>
+          
+          <div class="form-group-inline">
+            <label>
+              <input type="checkbox" id="bookmarkIndicator">
+              <span>Bookmark this indicator</span>
+            </label>
+          </div>
+          
+          <div class="form-group">
+            <label for="followUpDate">Follow-up Date</label>
+            <input type="date" id="followUpDate">
+          </div>
+          
+          <div class="form-group">
+            <label for="analystName">Analyst Name</label>
+            <input type="text" id="analystName" placeholder="Your name">
+          </div>
+          
+          <button class="primary-btn" id="saveWorkspaceBtn">Save Workspace</button>
+        </div>
+      </div>
+
+      <!-- Export Section -->
+      <div class="export-section">
+        <div class="section-title">Export Results</div>
+        <div class="export-buttons">
+          <button class="export-btn" data-format="json" title="Export as JSON">
+            <span class="btn-icon">{ }</span>
+            <span>JSON</span>
+          </button>
+          <button class="export-btn" data-format="txt" title="Export as Text">
+            <span class="btn-icon">📄</span>
+            <span>TXT</span>
+          </button>
+          <button class="export-btn" data-format="csv" title="Export as CSV">
+            <span class="btn-icon">📊</span>
+            <span>CSV</span>
+          </button>
+          <button class="export-btn" data-format="xml" title="Export as XML">
+            <span class="btn-icon">&lt;/&gt;</span>
+            <span>XML</span>
+          </button>
+          <button class="copy-btn" id="copyJsonBtn" title="Copy JSON to clipboard">
+            <span class="btn-icon">📋</span>
+            <span>Copy</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="utils/validators.js"></script>
+  <script src="utils/api-handler.js"></script>
+  <script src="utils/threatAnalysis.js"></script>
+  <script src="utils/exportFormats.js"></script>
+  <script src="storage/history.js"></script>
+  <script src="scripts/popup.js"></script>
+</body>
+</html>
